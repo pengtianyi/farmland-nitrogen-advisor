@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从农田排水描述中识别条件，查看总氮控制候选措施及依据。">
+  <title>农田径流总氮控制措施推荐助手</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">TN</span> 农田径流助手</a>
+      <nav aria-label="页面导航"><a href="#analyzer">场景分析</a><a href="#method">方法与资料</a></nav>
+    </div>
+  </header>
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">农业面源污染 · 总氮控制</p>
+        <h1 id="title">农田径流总氮<br class="hero-break">控制措施推荐助手</h1>
+        <p>描述雨前施肥和雨后排水，识别关键现场条件，查看可优先核查的控制措施。</p>
+      </div>
+      <div class="landscape" aria-hidden="true">
+        <div class="field field-1"></div><div class="field field-2"></div><div class="field field-3"></div>
+        <div class="channel channel-1"></div><div class="channel channel-2"></div><div class="channel channel-3"></div>
+      </div>
+    </section>
+
+    <section class="workspace" id="analyzer" aria-label="农田径流场景分析">
+      <form class="panel input-panel" id="scenario-form">
+        <div class="panel-heading"><span class="head-icon input-icon" aria-hidden="true"></span><h2>描述现场</h2></div>
+        <label for="scenario">农田径流场景</label>
+        <p class="hint" id="scenario-help">可描述近期施肥、坡面径流、沟渠排水或缓冲带绕流。多项条件可用逗号分开。</p>
+        <textarea id="scenario" name="scenario" rows="6" maxlength="240" aria-describedby="scenario-help" placeholder="例如：坡耕地沿田面漫流，前一天撒了尿素。"></textarea>
+        <div class="input-meta"><span id="error" role="alert"></span><span id="counter" aria-label="已输入字符数">0 / 240</span></div>
+        <div class="examples">
+          <p>载入模拟案例</p>
+          <div class="example-buttons" id="examples"></div>
+        </div>
+        <div class="actions"><button class="primary" type="submit">分析场景</button><button class="secondary" type="button" id="clear">清空</button></div>
+      </form>
+      <section class="panel output-panel" aria-labelledby="result-title">
+        <div class="panel-heading"><span class="head-icon output-icon" aria-hidden="true"></span><h2 id="result-title">分析结果</h2></div>
+        <p id="announce" class="sr-only" role="status"></p>
+        <div class="empty" id="empty">
+          <span class="empty-icon" aria-hidden="true"></span>
+          <h3>等待分析场景</h3>
+          <p>输入现场描述或载入案例，选择“分析场景”。</p>
+        </div>
+        <div id="results" hidden></div>
+      </section>
+    </section>
+
+    <section class="panel method" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">方法与资料</h2>
+      <p>工具在浏览器内比较现场描述与标注例句的字符片段，识别多个场景条件，再按已公开的技术资料和预设规则列出候选措施。</p>
+      <details><summary>查看适用范围与资料来源</summary>
+        <p>当前覆盖地表径流的四类条件，可用于课堂演示与现场初筛。结果只提供核查方向。评估总氮负荷及其变化需要结合总氮监测与流量或水量。</p>
+        <ul id="sources"></ul>
+      </details>
+    </section>
+  </main>
+  <footer class="shell"><p>《人工智能基础与应用》课程作品</p></footer>
+  <noscript><p class="shell">请在浏览器设置中启用 JavaScript 后重新打开本页。</p></noscript>
+</body>
+</html>
